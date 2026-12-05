@@ -70,6 +70,8 @@
 html {
   scroll-behavior: smooth;
   color-scheme: light;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 html.dark {
   color-scheme: dark;
@@ -78,6 +80,25 @@ html.dark {
 body {
   background: var(--bg);
   color: var(--fg);
+  /* Safety net: decorative glows must never cause sideways scrolling on phones. clip (not hidden) keeps sticky working. */
+  overflow-x: clip;
+}
+
+/* Long words, URLs and slugs wrap instead of pushing the layout wider than the screen. */
+h1,
+h2,
+h3,
+h4,
+p,
+li,
+dd {
+  overflow-wrap: break-word;
+}
+
+img,
+svg,
+video {
+  max-width: 100%;
 }
 
 ::selection {

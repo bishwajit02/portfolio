@@ -24,7 +24,7 @@ export function ResearchList({ items }: { items: ResearchWork[] }) {
         return (
           <li
             key={r.title}
-            className="relative overflow-hidden rounded-2xl border border-line bg-surface p-6 sm:p-10"
+            className="relative overflow-hidden rounded-2xl border border-line bg-surface p-5 sm:p-10"
           >
             <div className="pointer-events-none absolute -top-24 -right-24 size-72 rounded-full bg-accent/10 blur-3xl" aria-hidden />
             <div className="relative">
@@ -34,7 +34,7 @@ export function ResearchList({ items }: { items: ResearchWork[] }) {
                 </span>
                 <span className="font-mono text-xs text-subtle">{r.field}</span>
               </div>
-              <h3 className="mt-5 max-w-3xl text-2xl font-semibold tracking-tight text-balance">{r.title}</h3>
+              <h3 className="mt-5 max-w-3xl text-xl font-semibold sm:text-2xl tracking-tight text-balance">{r.title}</h3>
               {(r.affiliation || r.collaborators) && (
                 <p className="mt-2 text-sm text-subtle">
                   {[r.affiliation, r.collaborators].filter(Boolean).join(" · ")}

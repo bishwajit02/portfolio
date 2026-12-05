@@ -19,7 +19,7 @@ function Tooltip({ children }: { children: React.ReactNode }) {
 
 function Frame({ title, caption, children }: { title: string; caption: string; children: React.ReactNode }) {
   return (
-    <figure className="flex h-full flex-col rounded-xl border border-line bg-bg p-5">
+    <figure className="flex h-full flex-col rounded-xl border border-line bg-bg p-4 sm:p-5">
       <h4 className="text-sm font-semibold">{title}</h4>
       <div className="mt-5 flex-1">{children}</div>
       <figcaption className="mt-5 text-xs leading-relaxed text-subtle">{caption}</figcaption>
@@ -123,9 +123,9 @@ function DataTable({ fig }: { fig: Figure }) {
 
 export function ResearchCharts({ figures }: { figures: Figure[] }) {
   return (
-    <div className="grid gap-4 lg:grid-cols-3">
+    <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
       {figures.map((f) => (
-        <div key={f.title}>
+        <div key={f.title} className="md:last:odd:col-span-2 lg:last:odd:col-span-1">
           {f.kind === "stack" ? <StackChart fig={f} /> : <BarChart fig={f} />}
           <DataTable fig={f} />
         </div>

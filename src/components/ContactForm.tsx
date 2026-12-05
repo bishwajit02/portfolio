@@ -7,7 +7,7 @@ type Status = "idle" | "sending" | "sent" | "error";
 type FieldErrors = Partial<Record<"name" | "email" | "subject" | "message", string>>;
 
 const inputCls =
-  "w-full rounded-lg border bg-bg px-3.5 py-2.5 text-[15px] outline-none transition placeholder:text-subtle focus:border-accent focus:ring-4 focus:ring-[var(--ring)]";
+  "w-full rounded-lg border bg-bg px-3.5 py-2.5 text-base outline-none sm:text-[15px] transition placeholder:text-subtle focus:border-accent focus:ring-4 focus:ring-[var(--ring)]";
 
 export function ContactForm() {
   const [status, setStatus] = useState<Status>("idle");
@@ -44,7 +44,7 @@ export function ContactForm() {
 
   if (status === "sent") {
     return (
-      <div className="flex h-full flex-col items-center justify-center rounded-2xl border border-line bg-surface p-10 text-center" role="status">
+      <div className="flex h-full flex-col items-center justify-center rounded-2xl border border-line bg-surface p-6 text-center sm:p-10" role="status">
         <div className="flex size-12 items-center justify-center rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
           <CheckIcon width={24} height={24} />
         </div>
@@ -62,7 +62,7 @@ export function ContactForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} noValidate className="relative space-y-5 rounded-2xl border border-line bg-surface p-6 sm:p-8">
+    <form onSubmit={onSubmit} noValidate className="relative space-y-5 rounded-2xl border border-line bg-surface p-5 sm:p-8">
       <div className="grid gap-5 sm:grid-cols-2">
         <Field label="Name" name="name" error={fields.name}>
           <input id="name" name="name" required maxLength={100} autoComplete="name" placeholder="Your name" className={`${inputCls} ${fields.name ? "border-red-500" : "border-line"}`} />

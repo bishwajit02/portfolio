@@ -82,7 +82,7 @@ export default function Home() {
         <div className="pointer-events-none absolute -top-48 left-1/3 h-112 w-3xl -translate-x-1/2 rounded-full bg-accent/20 blur-3xl" aria-hidden />
         <div className="pointer-events-none absolute top-24 right-0 h-80 w-80 rounded-full bg-pink-500/10 blur-3xl" aria-hidden />
 
-        <div className="relative mx-auto grid max-w-6xl items-center gap-14 px-5 pt-16 pb-20 sm:px-8 sm:pt-24 sm:pb-28 lg:grid-cols-[1.1fr_1fr]">
+        <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-5 pt-12 pb-16 sm:px-8 sm:pt-24 sm:pb-28 lg:gap-14 lg:grid-cols-[1.1fr_1fr]">
           <div>
             {/* Status pill: a glowing dot inside soft concentric rings */}
             <p className="animate-fade-up inline-flex items-center gap-2.5 rounded-full border border-emerald-500/30 bg-emerald-500/5 py-1 pr-3.5 pl-1 font-mono text-[11px] font-medium tracking-wider text-emerald-700 uppercase backdrop-blur dark:text-emerald-300">
@@ -94,17 +94,17 @@ export default function Home() {
               status: open_to_work
             </p>
 
-            <h1 className="animate-fade-up mt-7 text-5xl leading-[0.95] font-bold tracking-tighter [animation-delay:80ms] sm:text-7xl">
+            <h1 className="animate-fade-up mt-7 text-[clamp(2.5rem,11vw,4.5rem)] leading-[0.95] font-bold tracking-tighter [animation-delay:80ms]">
               <span className="text-name">{site.name}</span>
             </h1>
-            <p className="animate-fade-up mt-5 font-mono text-base text-muted [animation-delay:140ms] sm:text-2xl">
+            <p className="animate-fade-up mt-5 font-mono text-base text-muted [animation-delay:140ms] sm:text-xl lg:text-2xl">
               {site.role}
               <span aria-hidden className="ml-1 inline-block h-[1em] w-[0.5em] translate-y-[0.15em] bg-accent" />
             </p>
 
-            <ul className="animate-fade-up mt-7 flex flex-wrap gap-2.5 font-mono text-xs [animation-delay:200ms]" aria-label="Focus areas">
+            <ul className="animate-fade-up mt-7 flex flex-wrap gap-2 font-mono text-[11px] sm:gap-2.5 sm:text-xs [animation-delay:200ms]" aria-label="Focus areas">
               {heroTags.map((t) => (
-                <li key={t.label} className={`rounded-md border px-3 py-1.5 tracking-wide uppercase ${t.cls}`}>
+                <li key={t.label} className={`rounded-md border px-2.5 py-1.5 tracking-wide uppercase sm:px-3 ${t.cls}`}>
                   [ {t.label} ]
                 </li>
               ))}
@@ -177,8 +177,8 @@ export default function Home() {
       {/* About */}
       <section id="about" className="relative isolate overflow-hidden">
         <Backdrop grid="at 85% 0%" glows={["-top-40 -left-40 bg-accent/10 dark:bg-accent/12", "top-1/2 -right-48 bg-pink-500/7 dark:bg-pink-500/8"]} />
-        <div className="mx-auto max-w-6xl px-5 py-24 sm:px-8 sm:py-28">
-          <div className="grid gap-14 lg:grid-cols-[1fr_1.2fr]">
+        <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24 lg:py-28">
+          <div className="grid gap-10 lg:grid-cols-[1fr_1.2fr] lg:gap-14">
             <Reveal>
               <SectionLabel n="01">About</SectionLabel>
               <h2 className="mt-4 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
@@ -228,7 +228,7 @@ export default function Home() {
       {/* Work */}
       <section id="work" className="relative isolate overflow-hidden border-t border-line bg-surface/50">
         <Backdrop grid="at 50% 0%" glows={["-top-48 left-1/2 -translate-x-1/2 bg-accent/10 dark:bg-accent/12", "bottom-0 -left-40 bg-pink-500/7 dark:bg-pink-500/8", "-right-40 bottom-1/3 bg-sky-500/7 dark:bg-sky-500/8"]} />
-        <div className="mx-auto max-w-6xl px-5 py-24 sm:px-8 sm:py-28">
+        <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24 lg:py-28">
           <Reveal className="flex flex-wrap items-end justify-between gap-6">
             <div>
               <SectionLabel n="02">Selected work</SectionLabel>
@@ -239,7 +239,7 @@ export default function Home() {
             </div>
             <p className="font-mono text-sm text-subtle">{String(projects.length).padStart(2, "0")} projects</p>
           </Reveal>
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-6">
+          <div className="mt-10 grid gap-5 sm:mt-12 sm:grid-cols-2 sm:gap-6 lg:grid-cols-6">
             {grid.map(({ p, featured, span }, i) => (
               <Reveal key={p.slug} delay={(i % 3) * 80} className={span}>
                 <ProjectCard project={p} featured={featured} />
@@ -252,7 +252,7 @@ export default function Home() {
       {/* Research */}
       <section id="research" className="relative isolate overflow-hidden border-t border-line">
         <Backdrop grid="at 15% 0%" glows={["-top-40 -right-32 bg-accent/10 dark:bg-accent/12", "bottom-0 -left-40 bg-emerald-500/7 dark:bg-emerald-500/8"]} />
-        <div className="mx-auto max-w-6xl px-5 py-24 sm:px-8 sm:py-28">
+        <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24 lg:py-28">
           <Reveal>
             <SectionLabel n="03">Research</SectionLabel>
             <h2 className="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">Research project</h2>
@@ -267,11 +267,11 @@ export default function Home() {
       {/* Contact */}
       <section id="contact" className="relative isolate overflow-hidden border-t border-line">
         <Backdrop grid="at 50% 100%" glows={["-bottom-48 left-1/4 bg-accent/10 dark:bg-accent/12", "-bottom-48 right-0 bg-pink-500/7 dark:bg-pink-500/8"]} />
-        <div className="mx-auto max-w-6xl px-5 py-24 sm:px-8 sm:py-28">
-          <Reveal className="relative overflow-hidden rounded-3xl border border-line bg-surface">
+        <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24 lg:py-28">
+          <Reveal className="relative overflow-hidden rounded-2xl border border-line bg-surface sm:rounded-3xl">
             <div className="pointer-events-none absolute -top-32 -left-32 size-96 rounded-full bg-accent/10 blur-3xl" aria-hidden />
             <div className="pointer-events-none absolute -right-24 -bottom-32 size-96 rounded-full bg-pink-500/7 blur-3xl" aria-hidden />
-            <div className="relative grid gap-12 p-6 sm:p-10 lg:grid-cols-[1fr_1.35fr] lg:p-14">
+            <div className="relative grid gap-10 p-5 sm:gap-12 sm:p-10 lg:grid-cols-[1fr_1.35fr] lg:p-14">
               <div>
                 <SectionLabel n="04">Contact</SectionLabel>
                 <h2 className="mt-4 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">Let&apos;s build something together.</h2>
@@ -298,15 +298,15 @@ export default function Home() {
 function ProfileTerminal() {
   return (
     <div className="animate-fade-up relative [animation-delay:200ms]">
-      <div className="absolute -inset-4 rounded-3xl bg-linear-to-br from-accent/30 via-transparent to-pink-500/20 blur-2xl" aria-hidden />
-      <div className="relative overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-950/95 font-mono text-[13px] text-zinc-300 shadow-2xl shadow-black/30">
+      <div className="absolute -inset-2 rounded-3xl sm:-inset-4 bg-linear-to-br from-accent/30 via-transparent to-pink-500/20 blur-2xl" aria-hidden />
+      <div className="relative overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-950/95 font-mono text-[12px] text-zinc-300 sm:text-[13px] shadow-2xl shadow-black/30">
         <div className="flex items-center gap-1.5 border-b border-zinc-800 px-4 py-3">
           <span className="size-3 rounded-full bg-[#ff5f57]" />
           <span className="size-3 rounded-full bg-[#febc2e]" />
           <span className="size-3 rounded-full bg-[#28c840]" />
           <span className="ml-3 text-xs text-zinc-500">~/portfolio</span>
         </div>
-        <div className="space-y-4 p-5 leading-relaxed">
+        <div className="space-y-4 p-4 leading-relaxed sm:p-5">
           <div>
             <Prompt cmd="whoami" />
             <p className="text-white">{site.name}</p>
@@ -350,8 +350,8 @@ function ContactRow({ href, icon, label, external }: { href: string; icon: React
       {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
       className="group flex items-center gap-3 rounded-xl border border-transparent p-1.5 text-muted transition hover:border-line hover:bg-bg hover:text-fg"
     >
-      <span className="flex size-9 items-center justify-center rounded-lg border border-line bg-bg">{icon}</span>
-      {label}
+      <span className="flex size-9 shrink-0 items-center justify-center rounded-lg border border-line bg-bg">{icon}</span>
+      <span className="min-w-0 break-all">{label}</span>
       <ArrowRightIcon width={14} height={14} className="ml-auto -translate-x-1 opacity-0 transition group-hover:translate-x-0 group-hover:opacity-100" />
     </a>
   );
@@ -367,7 +367,7 @@ function Backdrop({ grid, glows }: { grid: string; glows: string[] }) {
         style={{ maskImage: `radial-gradient(ellipse 60% 70% ${grid}, #000 10%, transparent 75%)` }}
       />
       {glows.map((g) => (
-        <div key={g} className={`absolute size-120 rounded-full blur-3xl ${g}`} />
+        <div key={g} className={`absolute size-72 rounded-full blur-3xl sm:size-120 ${g}`} />
       ))}
     </div>
   );

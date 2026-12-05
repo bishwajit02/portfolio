@@ -40,26 +40,26 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
           <Link href="/#work" className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface/70 px-3 py-1.5 text-sm text-muted backdrop-blur transition hover:text-fg">
             <ArrowLeftIcon width={15} height={15} /> All projects
           </Link>
-          <p className="mt-10 font-mono text-xs font-medium tracking-widest text-accent uppercase">{project.category}</p>
-          <h1 className="mt-3 text-4xl font-semibold tracking-tight text-balance sm:text-6xl">{project.title}</h1>
-          <p className="mt-5 max-w-3xl text-xl leading-relaxed text-pretty text-muted">{project.tagline}</p>
+          <p className="mt-8 font-mono text-xs font-medium sm:mt-10 tracking-widest text-accent uppercase">{project.category}</p>
+          <h1 className="mt-3 text-[clamp(2rem,8vw,3.75rem)] leading-tight font-semibold tracking-tight text-balance">{project.title}</h1>
+          <p className="mt-5 max-w-3xl text-lg leading-relaxed sm:text-xl text-pretty text-muted">{project.tagline}</p>
           {project.context && <p className="mt-3 text-sm text-subtle">{project.context}</p>}
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <LinkButtons links={project.links} />
             {project.install && (
-              <a href="#get-started" className="inline-flex items-center gap-2 rounded-lg border border-line bg-surface px-4 py-2.5 font-mono text-sm transition hover:bg-surface-2">
-                <TerminalIcon width={16} height={16} className="text-accent" />
-                {project.install.steps[0].command}
+              <a href="#get-started" className="inline-flex max-w-full items-center gap-2 rounded-lg border border-line bg-surface px-4 py-2.5 font-mono text-sm transition hover:bg-surface-2">
+                <TerminalIcon width={16} height={16} className="shrink-0 text-accent" />
+                <span className="min-w-0 truncate">{project.install.steps[0].command}</span>
               </a>
             )}
           </div>
-          <div className="mt-12 rounded-3xl border border-line bg-surface p-2 shadow-2xl shadow-black/5">
+          <div className="mt-10 rounded-2xl border border-line bg-surface p-1.5 sm:mt-12 sm:rounded-3xl sm:p-2 shadow-2xl shadow-black/5">
             <ProjectArt project={project} size="hero" />
           </div>
         </div>
       </header>
 
-      <div className="mx-auto grid max-w-5xl gap-14 px-5 py-16 sm:px-8 lg:grid-cols-[1fr_17rem]">
+      <div className="mx-auto grid max-w-5xl gap-12 px-5 py-12 sm:px-8 sm:py-16 lg:grid-cols-[1fr_17rem] lg:gap-14">
         <div className="min-w-0 space-y-14">
           <Block title="Overview">
             <p className="text-[17px] leading-relaxed">{project.summary}</p>
@@ -98,10 +98,10 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
 
           {project.metrics && (
             <Block title="By the numbers">
-              <div className="grid gap-4 sm:grid-cols-3">
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
                 {project.metrics.map((m) => (
-                  <div key={m.label} className="rounded-xl border border-line bg-surface p-5">
-                    <p className="text-2xl font-semibold tracking-tight">{m.value}</p>
+                  <div key={m.label} className="rounded-xl border border-line bg-surface p-4 sm:p-5">
+                    <p className="text-xl sm:text-2xl font-semibold tracking-tight">{m.value}</p>
                     <p className="mt-1.5 text-sm leading-snug text-muted">{m.label}</p>
                   </div>
                 ))}
@@ -182,13 +182,13 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
 
       <nav className="border-t border-line" aria-label="More projects">
         <div className="mx-auto grid max-w-5xl gap-4 px-5 py-10 sm:grid-cols-2 sm:px-8">
-          <Link href={`/projects/${prev.slug}`} className="group rounded-xl border border-line p-5 transition hover:border-accent/50 hover:bg-surface">
+          <Link href={`/projects/${prev.slug}`} className="group min-w-0 rounded-xl border border-line p-5 transition hover:border-accent/50 hover:bg-surface">
             <p className="flex items-center gap-1.5 text-xs text-subtle">
               <ArrowLeftIcon width={14} height={14} /> Previous
             </p>
             <p className="mt-1.5 font-semibold">{prev.title}</p>
           </Link>
-          <Link href={`/projects/${next.slug}`} className="group rounded-xl border border-line p-5 text-right transition hover:border-accent/50 hover:bg-surface">
+          <Link href={`/projects/${next.slug}`} className="group min-w-0 rounded-xl border border-line p-5 text-right transition hover:border-accent/50 hover:bg-surface">
             <p className="flex items-center justify-end gap-1.5 text-xs text-subtle">
               Next <ArrowRightIcon width={14} height={14} />
             </p>
